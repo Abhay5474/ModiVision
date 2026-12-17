@@ -4,40 +4,35 @@ Status on 17 December 2026. This file is the place to resume from after an inter
 
 ## Done and tested
 
-- Text normalisation, fixed vocabulary, transcription metrics, error categories, confidence calibration.
-- Recogniser (CNN, BiLSTM or transformer, CTC, optional attention decoder), GPU augmentation, crop-level training loop
-  with resume, checkpoints, experiment registry, training and evaluation scripts.
+- Text rules, fixed vocabulary, metrics, error categories, confidence calibration.
+- Recogniser, GPU augmentation, crop-level training loop with resume, checkpoints, registry, evaluation script.
 - CTC greedy and beam-search decoding, forced alignment, character n-gram language model.
-- Both public datasets downloaded and verified by checksum, on the laptop and on Colab.
+- Line segmentation (`lines-v1`). Line counts are right on 79 of 80 tuning crops and 77 of 80 held-out crops. The reference
+  counts come from AI visual review, not from an expert. All 2,043 crops yield lines, 5,929 in total.
+- Copy detection: 210 pairs of crops show the same writing. Candidates come from text overlap only, so copies whose two
+  transcriptions differ strongly may be missed.
+- Locked split `split-v1`: 1,390 train, 188 validation, 195 test, 270 excluded. No known copy crosses the parts.
+- Synthetic Modi lines drawn with a virtual pen along the centre lines of two fonts.
 
-## Started, not finished
+## Findings so far
 
-These files were written by builders that were interrupted at 11:23. They have not been tested or reviewed.
-
-| Area | Files | Still missing |
-| --- | --- | --- |
-| Data and splits | `data/acquisition`, `data/schemas`, `scripts/download_public_hf.py` | manifest, duplicate search, document groups, locked split, reports |
-| Line segmentation | `vision/preprocessing/ops.py`, `vision/segmentation/*` | `lines.py`, line cache, evaluation, tests |
-| Synthetic Modi | `data/synth/*` | font download, text sampler, cache builder, tests |
-| Research | none | literature review, dataset catalogue, licence ledger, feasibility report |
-
-`inference/pipeline/recognizer.py` is written against the segmentation contract and is untested until `lines.py` exists.
-
-## Pilot (not a result)
-
-`pilot00` ran on Colab with a throwaway line cutter and a temporary split that does not handle duplicates. Its only
-purpose was to see whether crop-level CTC learns from real crops. At step 2,500 of 5,000 the character error rate on the
-temporary validation crops was 0.81 and falling slowly, so learning had barely begun.
+- With a random 80/10/10 split, on average 11% of test crops have a copy in train (7 to 16% over 20 seeds), and 96% have a
+  neighbouring file number in train. Neighbours usually share document and hand.
+- The publisher resized every crop to 1268 x 463 regardless of its shape, so letters in one-line crops are stretched about
+  three times as much as in five-line crops. Height and width are therefore normalised separately.
+- The pilot without pretraining reached only 0.76 character error rate and did not learn to read. It used a throwaway line
+  cutter and a temporary split, so it is not a result.
 
 ## Next steps
 
-1. Finish line segmentation and the duplicate-aware split, then build the manifest and the line cache.
-2. Finish the synthetic renderer and pretrain on it (`p01`), because the pilot shows that a cold start on real crops is slow.
-3. Train `b01` (real only) and `f01` (pretrained, then real) and compare them on validation.
-4. Language model decoding, attention decoder, leakage experiment.
-5. API, review workspace, full-page processing, documentation.
+1. Put the code on Colab. Build `data/processed/lines-v1` and `data/processed/synth-v1` (50,000 lines) there.
+2. Train `p01` (synthetic only), `f01` (p01, then real) and `b01` (real only); compare on validation.
+3. Language model decoding, attention decoder, leakage experiment, confidence calibration.
+4. Full-page processing, API, review workspace.
+5. Research documents: literature review, dataset catalogue, licence ledger, model card.
 
 ## Waiting for the user
 
+- An empty public GitHub repository for the code.
 - MODI-HChar and MODI-HHDoc need a Mendeley login.
 - A reader of Modi is needed to check the locked test set.
