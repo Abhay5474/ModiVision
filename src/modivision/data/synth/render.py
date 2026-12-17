@@ -248,7 +248,8 @@ class LineSynthesizer:
         if rng.random() < cfg.gap_prob and stop - start > 3:
             for _ in range(int(rng.integers(1, 4))):
                 at, width = rng.uniform(start, stop), rng.uniform(0.1, 1.2)
-                spans = [piece for a, b in spans for piece in ((a, min(b, at)), (max(a, at + width), b)) if piece[1] - piece[0] > 0.3]
+                pieces = [piece for a, b in spans for piece in ((a, min(b, at)), (max(a, at + width), b))]
+                spans = [piece for piece in pieces if piece[1] - piece[0] > 0.3]
         weight = draw(cfg.weight, rng)
         lines = [np.stack([x := np.arange(a, b, 2 * _STEP), np.zeros_like(x)], axis=1) for a, b in spans]
         lines = [line for line in lines if len(line) > 1]

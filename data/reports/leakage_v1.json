@@ -1,0 +1,21 @@
+{
+  "confirmed_copy_pairs": 210,
+  "crops_with_a_copy": 277,
+  "random_80_10_10_over_20_seeds": {
+    "test_crops_with_copy_in_train": [
+      0.10951219512195125,
+      0.07317073170731707,
+      0.15609756097560976
+    ],
+    "test_crops_with_adjacent_crop_in_train": [
+      0.9580487804878046,
+      0.926829268292683,
+      0.9804878048780488
+    ],
+    "columns": [
+      "mean",
+      "min",
+      "max"
+    ]
+  }
+}

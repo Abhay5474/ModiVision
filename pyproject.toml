@@ -39,7 +39,7 @@ markers = [
 ]
 
 [tool.ruff]
-line-length = 120
+line-length = 126
 target-version = "py311"
 src = ["src", "tests", "scripts"]
 

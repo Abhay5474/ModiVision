@@ -83,7 +83,8 @@ class ShapedText:
 class ModiFont:
     """One font file with its measurements, a shaper and a cache of glyph centre-lines."""
 
-    def __init__(self, path: str | Path, settings: StrokeSettings = StrokeSettings()) -> None:
+    def __init__(self, path: str | Path, settings: StrokeSettings | None = None) -> None:
+        settings = settings or StrokeSettings()
         self.path = Path(path)
         self.name = self.path.stem
         self.settings = settings
