@@ -1,0 +1,37 @@
+# environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Data. Raw data is never committed: MoDeTrans contains images taken from
+# MODI-HHDoc, whose terms allow research use only and forbid redistribution.
+data/raw/
+data/interim/
+data/processed/
+data/annotations/
+data/manifests/*.parquet
+data/manifests/*.jsonl
+data/cache/
+
+# Model artifacts and experiment outputs (kept on Drive / local disk)
+artifacts/
+experiments/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# frontend
+node_modules/
+frontend/dist/

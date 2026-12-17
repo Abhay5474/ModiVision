@@ -1,0 +1,12 @@
+base: base_ctc.yaml
+experiment_id: p01_ctc_synth
+research_question: How much of real handwriting can a model read that has only seen our own shaped synthetic Modi lines?
+hypothesis: >-
+  Zero-shot error on real crops stays high because fonts are not handwriting, but the weights are a better starting
+  point than random initialisation.
+data:
+  sources:
+    - {kind: synthetic, path: processed/synth-v1/lines.parquet}
+  max_crops: 64
+optim:
+  max_steps: 12000

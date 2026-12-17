@@ -1,0 +1,36 @@
+# Shared settings of the CTC experiments. Individual experiments inherit from this file through "base:".
+experiment_id: base_ctc
+research_question: not an experiment
+hypothesis: not an experiment
+seed: 0
+data:
+  split: split-v1
+  sources:
+    - {kind: real, path: processed/lines-v1/lines.parquet}
+  eval_lines: processed/lines-v1/lines.parquet
+  line_height: 64
+  max_padded_width: 48000
+  max_crops: 32
+  workers: 2
+model:
+  stem_channels: 32
+  stage_channels: [64, 128, 256]
+  stage_blocks: [2, 4, 4]
+  column_pooling: max
+  sequence_model: bilstm
+  sequence_layers: 3
+  sequence_hidden: 256
+  dropout: 0.2
+optim:
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_steps: 10000
+  grad_clip: 5.0
+  ema_decay: 0.999
+  aux_ctc_weight: 0.1
+schedule:
+  log_every: 100
+  eval_every: 500
+  save_every_minutes: 10
+  select_metric: cer

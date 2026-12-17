@@ -1,0 +1,9 @@
+base: base_ctc.yaml
+experiment_id: b01_ctc_real
+research_question: How well does a recogniser trained from scratch on real MoDeTrans crops alone read unseen documents?
+hypothesis: >-
+  Crop-level CTC with joined lines learns without line labels, but about 1,600 crops are too few for low error on
+  unseen hands.
+data:
+  curriculum_steps: 1500
+  curriculum_max_chars: 70

@@ -1,0 +1,5 @@
+base: base_ctc.yaml
+experiment_id: f01_ctc_synth_then_real
+research_question: Does pretraining on our own synthetic lines reduce the error on unseen real documents?
+hypothesis: Fine-tuning from p01 beats training from scratch (b01) by more than the seed-to-seed variation.
+init_from: p01_ctc_synth/best.pt
