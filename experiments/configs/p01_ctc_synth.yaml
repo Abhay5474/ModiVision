@@ -6,7 +6,7 @@ hypothesis: >-
   point than random initialisation.
 data:
   sources:
-    - {kind: synthetic, path: processed/synth-v1/lines.parquet}
+    - {kind: synthetic, path: processed/synth-v1}
   max_crops: 64
 optim:
   max_steps: 12000

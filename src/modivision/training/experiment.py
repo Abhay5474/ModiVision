@@ -16,10 +16,12 @@ MANIFEST = "manifests/samples_v1.parquet"
 
 
 def file_sha256(path: Path) -> str:
+    """Hash of a file, or of all Parquet parts of a folder in name order."""
     digest = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            digest.update(block)
+    for part in sorted(path.glob("*.parquet")) if path.is_dir() else [path]:
+        with part.open("rb") as f:
+            for block in iter(lambda f=f: f.read(1 << 20), b""):
+                digest.update(block)
     return digest.hexdigest()
 
 

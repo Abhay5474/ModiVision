@@ -98,8 +98,10 @@ def load_crops(cache: str | Path, texts: dict[str, str], line_height: int, vocab
 def load_synthetic(
     cache: str | Path, line_height: int, vocab: Vocabulary, limit: int | None = None, fonts: Sequence[str] | None = None
 ) -> CropDataset:
-    """Pre-rendered synthetic lines, one line per item."""
-    table = pq.read_table(cache, columns=["text", "font_name", "width", "height", "png"])
+    """Pre-rendered synthetic lines, one line per item. ``cache`` is a Parquet file or a folder of Parquet parts."""
+    files = sorted(Path(cache).glob("*.parquet")) if Path(cache).is_dir() else [Path(cache)]
+    columns = ["text", "font_name", "width", "height", "png"]
+    table = pa.concat_tables([pq.read_table(file, columns=columns) for file in files])
     if fonts:
         table = table.filter(pc.is_in(table["font_name"], value_set=pa.array(list(fonts))))
     if limit:
