@@ -25,10 +25,10 @@ class Row:
 
 def headline_half_thickness(ink: np.ndarray, line: Headline) -> int:
     """Distance from the curve to just outside the headline stroke."""
-    profile = rectified_band(ink, line.curve, line.x0, line.x1, 0, 24, step=3).mean(axis=1)
+    profile = rectified_band(ink, line.curve, line.x0, line.x1, 0, 48, step=3).mean(axis=1)
     peak = profile[:5].max()
     below = np.flatnonzero(profile < 0.75 * peak)
-    return int(np.clip(below[0] if len(below) else 3, 3, 16)) + 4
+    return int(np.clip(below[0] if len(below) else 3, 3, 36)) + 4
 
 
 def hanging_strokes(ink: np.ndarray, line: Headline, half: int, letters: float) -> tuple[int, float]:

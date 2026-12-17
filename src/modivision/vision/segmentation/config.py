@@ -43,4 +43,7 @@ class SegmentationConfig:
     # Cutting out line images, as shares of line_height
     letter_share: float = 0.36  # height of the letters below the headline
     headline_position: float = 0.36  # distance of the headline from the top
+    stroke_pitch: float = 0.17  # typical distance between neighbouring upright strokes
+    max_stretch: float = 2.6  # limits of the separate correction of the width
+    min_stretch: float = 0.7
     side_margin: int = 8  # white pixels added left and right

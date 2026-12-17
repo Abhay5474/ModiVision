@@ -173,9 +173,10 @@ def letter_height(ink: np.ndarray, headlines: list[Headline], config: Segmentati
     profile = np.where(seen > 0.3 * seen[0], ink_sum / np.maximum(seen, 1), 0)
     profile = np.convolve(np.pad(profile, 2, mode="edge"), np.ones(5) / 5, mode="valid")
     # Step off the headline itself, which can be thick, then go on until the profile stops falling: the shelf starts there.
-    start, limit = 2, 24
+    start, limit = 2, 40
     while start < limit and profile[start] > 0.75 * profile[:5].max():
         start += 1
+    limit = max(24, start + 10)
     while start < limit and profile[start + 2] < 0.94 * profile[start]:
         start += 1
     shelf = np.maximum.accumulate(profile[start:])
