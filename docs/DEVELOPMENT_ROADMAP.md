@@ -25,14 +25,16 @@ Status on 17 December 2026. This file is the place to resume from after an inter
 
 ## Next steps
 
-1. Put the code on Colab. Build `data/processed/lines-v1` and `data/processed/synth-v1` (50,000 lines) there.
-2. Train `p01` (synthetic only), `f01` (p01, then real) and `b01` (real only); compare on validation.
+1. Run `notebooks/kaggle_train.ipynb` on Kaggle (GPU T4 x2, internet on, private). It calls `scripts/pipeline.py`, which
+   prepares the data, renders 50,000 synthetic lines and trains the experiments below. Colab's free GPU allowance ran out
+   on 17 December 2026; `scripts/colab/setup.py` prepares a Colab runtime when it is available again.
+2. Experiments: `b01` (real only), `p01` (synthetic only), `f01` (p01, then real). Compare them on validation.
 3. Language model decoding, attention decoder, leakage experiment, confidence calibration.
 4. Full-page processing, API, review workspace.
 5. Research documents: literature review, dataset catalogue, licence ledger, model card.
 
 ## Waiting for the user
 
-- An empty public GitHub repository for the code.
+- Start the Kaggle notebook and download its output when it has finished.
 - MODI-HChar and MODI-HHDoc need a Mendeley login.
 - A reader of Modi is needed to check the locked test set.
