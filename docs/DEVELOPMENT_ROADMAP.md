@@ -25,9 +25,11 @@ Status on 17 December 2026. This file is the place to resume from after an inter
 
 ## Next steps
 
-1. Run `notebooks/kaggle_train.ipynb` on Kaggle (GPU T4 x2, internet on, private). It calls `scripts/pipeline.py`, which
-   prepares the data, renders 50,000 synthetic lines and trains the experiments below. Colab's free GPU allowance ran out
-   on 17 December 2026; `scripts/colab/setup.py` prepares a Colab runtime when it is available again.
+1. Train, when a GPU is available. Open `notebooks/colab_train.ipynb` in Colab with a T4 GPU and choose Run all. It calls
+   `scripts/pipeline.py` and saves to the `ModiVision` folder on Google Drive. `notebooks/kaggle_train.ipynb` does the same
+   on Kaggle. Neither notebook has run on its platform yet. On 17 December 2026 the free Colab GPU allowance was used up
+   and the Kaggle account was too new to run notebooks. Rendering of the 50,000 synthetic lines was started on a Colab CPU;
+   finished parts are in `ModiVision/processed/synth-v1` on Google Drive.
 2. Experiments: `b01` (real only), `p01` (synthetic only), `f01` (p01, then real). Compare them on validation.
 3. Language model decoding, attention decoder, leakage experiment, confidence calibration.
 4. Full-page processing, API, review workspace.
@@ -35,6 +37,6 @@ Status on 17 December 2026. This file is the place to resume from after an inter
 
 ## Waiting for the user
 
-- Start the Kaggle notebook and download its output when it has finished.
+- Run the Colab notebook when the GPU is available, then report back.
 - MODI-HChar and MODI-HHDoc need a Mendeley login.
 - A reader of Modi is needed to check the locked test set.
