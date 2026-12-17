@@ -42,7 +42,8 @@ def main() -> int:
         folder = DATA / "raw" / "corpora" / "dakshina_mr"
         folder.mkdir(parents=True, exist_ok=True)
         # The archive is streamed; only the Marathi sentences are stored.
-        fetch = f"curl -sSL --fail {DAKSHINA} | tar -xf - -C '{folder}' --wildcards '*/mr/native_script_wikipedia/{CORPUS_NAME}'"
+        member = f"*/mr/native_script_wikipedia/{CORPUS_NAME}"
+        fetch = f"curl -sSL --fail {DAKSHINA} | tar -xf - -C '{folder}' --wildcards '{member}'"
         subprocess.run(["bash", "-o", "pipefail", "-c", fetch], check=True)
     if os.path.ismount("/content/drive"):
         if not any(RUNS.iterdir()):
@@ -51,7 +52,8 @@ def main() -> int:
             restore("processed", DATA / "processed")
         if subprocess.run(["pgrep", "-f", "colab/autosave.py"], capture_output=True).returncode:
             log = open("/content/autosave.log", "a")
-            subprocess.Popen([sys.executable, ROOT / "scripts/colab/autosave.py"], stdout=log, stderr=log, start_new_session=True)
+            command = [sys.executable, ROOT / "scripts/colab/autosave.py"]
+            subprocess.Popen(command, stdout=log, stderr=log, start_new_session=True)
     else:
         print("WARNING: Google Drive is not mounted, nothing will be saved permanently")
     if not (DATA / "manifests" / "samples_v1.parquet").exists():

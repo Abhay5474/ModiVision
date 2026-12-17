@@ -1,0 +1,11 @@
+base: base_ctc.yaml
+experiment_id: a01_hybrid_synth_then_real
+research_question: Does adding an attention decoder to the CTC model lower the error on unseen real documents?
+hypothesis: >-
+  Joint training helps the shared encoder a little; the decoder itself reads long crops worse than CTC because it sees
+  few real crops.
+init_from: p01_ctc_synth/best.pt
+decoder: {dim: 256, layers: 4, heads: 4, dropout: 0.2, max_length: 512}
+optim:
+  ctc_weight: 0.5
+  attention_weight: 0.5
